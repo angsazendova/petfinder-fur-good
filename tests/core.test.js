@@ -9,6 +9,12 @@ const model = json("adoption"), lookups = json("lookups"), photo = json("photo")
 const fixture = json("synthetic-fixture");
 const profile = normalizeProfile({ ...fixture.profile, Name: "Saffron" }, lookups);
 
+test("the profile form cannot send listing data through native submission", () => {
+  const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const form = html.match(/<form\b[^>]*\bid="profile-form"[^>]*>/)?.[0];
+  assert.match(form, /\bmethod="dialog"/);
+});
+
 test("browser adoption vector and tree engine agree with Python export on fresh input", () => {
   assert.ok(Math.abs(riskScore(model, profile) - fixture.expected) < 1e-7);
   const effects = explainRisk(model, profile);
