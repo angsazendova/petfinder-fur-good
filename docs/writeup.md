@@ -26,6 +26,6 @@ At 1,000 monthly active users, estimated billed hosting is **USD 0** (GitHub Pag
 
 ## Demo walkthrough
 
-YouTube walkthrough: YOUTUBE_URL
+YouTube walkthrough: [Watch the FurForward demo](https://youtu.be/xbgibYCifyM)
 
 The walkthrough follows one synthetic listing through assessment, a two-month care goal, a shareable campaign and sandbox checkout, then shows how shelters can prioritize their own listings with CSV triage.
