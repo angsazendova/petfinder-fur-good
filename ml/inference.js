@@ -28,7 +28,7 @@ export function profileVector(model, profile) {
 
 export const riskScore = (model, profile) => predict(model.risk, profileVector(model, profile));
 export const HIGH_RISK = 0.6;
-export const PCT = n => `${Math.round(100 * n)}%`;
+export const PCT = n => `${(Math.floor(1000 * n) / 10).toFixed(1)}%`;
 
 export function explainRisk(model, profile) {
   const [breed, breedLabel] = String(profile.Type) === "2" ? ["266", "Domestic Short Hair"] : ["307", "Mixed Breed"];

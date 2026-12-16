@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import { campaignUrl, estimate, makeCampaign, normalizeProfile, parseCsv, pledge, readCampaign } from "../fundraising.js";
-import { explainRisk, photoVector, predict, riskScore } from "../ml/inference.js";
+import { explainRisk, HIGH_RISK, PCT, photoVector, predict, riskScore } from "../ml/inference.js";
 
 const json = name => JSON.parse(fs.readFileSync(new URL(`../models/${name}.json`, import.meta.url)));
 const model = json("adoption"), lookups = json("lookups"), photo = json("photo");
@@ -33,6 +33,12 @@ test("breed explanations compare against a breed valid for the pet's species", (
     assert.equal(explanation.comparison, `compared with ${label} only`);
     assert.equal(explanation.points, 100 * (riskScore(model, listing) - riskScore(model, baseline)));
   }
+});
+
+test("the displayed risk never rounds a standard follow-up up to the priority threshold", () => {
+  assert.equal(PCT(.5955), "59.5%");
+  assert.equal(PCT(HIGH_RISK - .00001), "59.9%");
+  assert.equal(PCT(HIGH_RISK), "60.0%");
 });
 
 test("image vector uses pixels and evaluates a finite Pawpularity regression", () => {

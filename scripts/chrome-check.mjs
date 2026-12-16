@@ -3,6 +3,7 @@ import { writeFile } from "node:fs/promises";
 
 const cdp = process.env.CHROME_CDP || "http://localhost:29229";
 const base = process.env.DEMO_URL || "http://127.0.0.1:4173/";
+const screenshotNames = process.env.SCREENSHOTS?.split(",");
 const target = await fetch(`${cdp}/json/new?about:blank`, { method: "PUT" }).then(r => r.json());
 const socket = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((resolve, reject) => {
@@ -48,6 +49,7 @@ async function until(expression) {
   throw new Error(`Browser did not reach state: ${expression}`);
 }
 async function screenshot(name) {
+  if (screenshotNames && !screenshotNames.includes(name)) return;
   const { data } = await call("Page.captureScreenshot", { format: "png", fromSurface: true });
   await writeFile(new URL(`../docs/screenshots/${name}.png`, import.meta.url), Buffer.from(data, "base64"));
   console.log(`Screenshot: docs/screenshots/${name}.png`);
