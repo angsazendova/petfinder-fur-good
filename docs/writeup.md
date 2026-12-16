@@ -1,10 +1,12 @@
 # FurForward: care that lasts while pets wait
 
+**Try it:** [Live app](https://angsazendova.github.io/petfinder-fur-good/) · [Public source](https://github.com/angsazendova/petfinder-fur-good) · [Reproducible Kaggle Notebook](https://www.kaggle.com/code/naillautari/furforward-browser-models)
+
 ## Impact and viability
 
 For a rescuer, an extra month on an adoption listing is another month of food and care. FurForward helps Malaysian rescuers decide where to focus attention, improve the listing, and show donors a small, itemized sponsorship goal in MYR. A donor has a concrete reason to give: the link shows what their contribution would cover, with an explicit goal rather than an open-ended appeal. Rescuers can triage a CSV without sending it to a service or paying for a model.
 
-Today donors can try a simulated sponsorship and see the resulting browser-local ledger. No funds move, and the campaign is not verified. A real pilot would only connect a verified shelter’s approved payment process and reconcile actual settlements externally; a simulated ledger would never be used to prove receipt. No live PetFinder.my listing, endpoint, or payment API is used.
+Today an individual supporter can try a simulated sponsorship and see the resulting browser-local ledger. No funds move, and the campaign is not verified. In a real pilot, the supporter would pay through the verified shelter’s approved donation page, the processor would settle directly to that shelter, and the shelter would use verified receipts to reconcile and allocate the funds to food and vet care. FurForward never handles money, card details, or payment credentials. No live PetFinder.my listing, endpoint, or payment API is used.
 
 ## Data science and modeling
 
@@ -18,12 +20,12 @@ The notebook reports adoption performance by class and slow-risk error by specie
 
 Fresh profiles and CSVs are validated locally. The rescuer can inspect missing information, see the local photo shortlist, and try alternate descriptions. High-risk profiles unlock a care budget with published benchmark assumptions. The share URL and QR encode only the public campaign fields, not a full profile or any photos. Donors can open the link without an account, inspect costs, and try sandbox checkout. Limits on file and input size, exact-photo SHA-256 deduplication, URL checksums, validated amounts, and local replay/cooldown checks protect the demo from easy mistakes and repeated submissions. A checksum checks integrity, not identity; client-only safeguards are not a substitute for production fraud defenses.
 
-## Cost and margin
+## Cost and margin — Budget Deployment Award
 
-A static GitHub Pages deployment falls within its public hosting limits at the intended demo scale. Downloads total roughly 0.30 MB per first session or 300 MB per 1,000 visitors under the conservative budget; browser inference, QR generation, and storage carry **USD 0** incremental billed costs. There is no real revenue in the demo. Illustratively, at 3% contribution and MYR 25 average, 1,000 visits would raise MYR 750 gross (MYR 712.50 after a hypothetical 5% payment fee). The low scenario is MYR 150 gross; the high scenario is MYR 1,750. These are scenarios, not validated fundraising forecasts.
+At 1,000 monthly active users, estimated billed hosting is **USD 0** (GitHub Pages, with no custom domain), and inference is **USD 0** (about 57 kB of fitted model JSON, run on-device). Our conservative bandwidth budget is 0.30 MB per first session, or about 300 MB per 1,000 visits. QR generation and storage also run locally. The sandbox has no processor fees or real revenue. Illustratively, at 3% contribution and MYR 25 average, 1,000 visits would raise MYR 750 gross (MYR 712.50 after a hypothetical 5% payment fee). The low scenario is MYR 150 gross; the high scenario is MYR 1,750. These are scenarios, not validated fundraising forecasts. Our proposed pilot would compare standard appeal links against itemized campaign links using verified conversion and net settled funds.
 
-## Media and attachments to add before submitting
+## Demo walkthrough
 
-- Media Gallery: cover image, product screenshots, and a public YouTube walkthrough under three minutes. Show a fresh assessment, a two-month care plan, a QR/shareable donor page, an explicitly simulated pledge, and ranked CSV triage.
-- Project Files: public, end-to-end Kaggle execution of the supplied notebook with the official competition data attached.
-- Project links: working HTTPS demo and public source repository. Keep the demo available through judging.
+YouTube walkthrough: YOUTUBE_URL
+
+The walkthrough follows one synthetic listing through assessment, a two-month care goal, a shareable campaign and sandbox checkout, then shows how shelters can prioritize their own listings with CSV triage.
