@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FurForward helps Malaysian rescuers prioritize adoption listings and plan transparent sponsorships.">
+  <link rel="icon" href="./paw.svg" type="image/svg+xml">
+  <title>FurForward | Shelter fundraising studio</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="./" aria-label="FurForward home"><img src="./paw.svg" width="34" height="34" alt=""><span>FurForward<span class="brand-dot">.</span></span></a>
+      <nav aria-label="Workspace">
+        <button class="nav-item active" type="button" data-view="studio">Rescuer studio</button>
+        <button class="nav-item" type="button" data-view="triage">CSV triage</button>
+      </nav>
+      <span class="header-chip"><span></span> Local-only workspace</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="studio" class="view">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> FOR MALAYSIAN SHELTERS &amp; RESCUERS</p>
+          <h1>Better listings.<br><em>Care that lasts.</em></h1>
+          <p>Find pets likely to need more time, improve how they’re seen, and build a transparent sponsorship plan for the care they need while they wait.</p>
+          <a class="hero-link" href="#profile">Start a pet assessment <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 400 236" fill="none" focusable="false">
+            <circle cx="206" cy="118" r="102" fill="#f2b18f"/><path d="M28 187h345" stroke="#276052" stroke-width="1.5" stroke-dasharray="4 8"/>
+            <path d="M161 73c18-12 57-9 70 1 11-5 32-21 42-11 9 10 18 48 8 61-6 8-16 6-24 3 0 29-18 51-60 51-37 0-58-21-60-49-10 7-21 6-28-1-12-12-4-49 4-61 9-12 28-1 48 6Z" fill="#f8e7c8" stroke="#1d4438" stroke-width="3"/>
+            <path d="M157 76c-23-15-36-18-44-9-8 12-16 49-4 61 7 7 18 8 28 1m97-52c20-15 31-22 39-14 9 10 18 48 8 61-7 8-15 7-24 3" fill="#b85b3c" stroke="#1d4438" stroke-width="3"/>
+            <ellipse cx="171" cy="118" rx="4.5" ry="6" fill="#1d4438"/><ellipse cx="226" cy="118" rx="4.5" ry="6" fill="#1d4438"/>
+            <path d="M188 137c0-5 20-5 20 0 0 4-7 8-10 8s-10-4-10-8Z" fill="#1d4438"/>
+            <path d="M180 149c5 7 12 7 18-3 7 10 14 10 19 2" stroke="#1d4438" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M166 174c11 6 52 8 66-2l-4 14c-15 13-46 13-60 1l-2-13Z" fill="#477d64" stroke="#1d4438" stroke-width="2"/>
+            <circle cx="199" cy="194" r="8" fill="#f7ca6b" stroke="#1d4438" stroke-width="2"/>
+            <path d="M309 70c10-15 32-3 19 12l-19 16-17-16c-13-14 8-26 17-12Z" fill="#b85b3c" stroke="#1d4438" stroke-width="2"/>
+            <path d="M76 95v20m-10-10h20m248 39v22m-11-11h22m-110-122v14m-7-7h14" stroke="#276052" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Every day waiting is another day of care.</span>
+        </div>
+      </section>
+      <div class="workspace" id="profile">
+        <section class="panel profile-panel" aria-labelledby="profile-title">
+          <div class="panel-head"><span class="step">01</span><div><p class="overline">PET PROFILE</p><h2 id="profile-title">Tell us about this pet</h2></div></div>
+          <p class="muted">Enter what you know. The fields mirror the historical Adoption Prediction dataset.</p>
+          <form id="profile-form" method="dialog">
+            <div id="fields" class="fields"></div>
+            <label class="wide">Listing description<textarea name="Description" maxlength="1600" rows="4" placeholder="Share their temperament, daily routine and ideal home."></textarea></label>
+            <label class="upload">Rank local photos <span>Optional · up to 6 JPG, PNG or WebP images</span><input name="Photos" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+            <p class="fine">Photos and your full profile stay on this device. Donors see only what you put in a campaign link.</p>
+            <button type="submit" class="button primary">Assess this pet <span aria-hidden="true">→</span></button>
+            <p id="profile-error" class="error" role="status"></p>
+          </form>
+        </section>
+        <div class="insight-column">
+          <section class="panel insight-panel" aria-labelledby="assessment-title">
+            <div class="panel-head"><span class="step">02</span><div><p class="overline">LOCAL ASSESSMENT</p><h2 id="assessment-title">Listing insights</h2></div></div>
+            <div id="analysis" aria-live="polite">
+              <div class="empty"><img src="./paw.svg" width="44" height="44" alt=""><strong>Your assessment will appear here</strong><p>Review waiting risk, profile changes, and the strongest photo to lead with.</p></div>
+            </div>
+          </section>
+        </div>
+          <section class="panel" id="campaign-builder" hidden aria-labelledby="campaign-title">
+            <div class="panel-head"><span class="step">03</span><div><p class="overline">SPONSORSHIP BUILDER</p><h2 id="campaign-title">Fund care while they wait</h2></div></div>
+            <p class="muted">Create a shareable, simulated campaign. Never include personal details or payment information in the story.</p>
+            <div class="campaign-layout">
+            <form id="campaign-form">
+              <label>Shelter or rescue name<input name="shelter" maxlength="50" required placeholder="e.g. Cedar Street Foster Network"></label>
+              <label>Public campaign story<textarea name="story" maxlength="240" required rows="3" placeholder="Explain what sponsorship will cover (no sensitive details)."></textarea></label>
+              <label>Months of care<input type="number" name="months" value="1" min="1" max="6" required></label>
+              <div id="estimate"></div>
+              <p class="fine">Illustrative Malaysian budget, not a veterinary quote. See the methodology in the project repository.</p>
+              <button type="submit" class="button primary">Create campaign link <span aria-hidden="true">→</span></button>
+              <p id="campaign-error" class="error" role="status"></p>
+            </form>
+            <div id="share" aria-live="polite"></div>
+            </div>
+          </section>
+      </div>
+    </section>
+    <section id="triage" class="view" hidden>
+      <div class="page-intro"><p class="eyebrow"><span></span> SHELTER OPERATIONS</p><h1>Batch triage<span class="brand-dot">.</span></h1><p>Rank your own listings by historical slow-adoption risk. Open an individual row in the studio to review the evidence before making sponsorship decisions.</p></div>
+      <section class="panel" aria-labelledby="triage-title">
+        <h2 id="triage-title">Import your listing CSV</h2>
+        <p class="muted">Use Kaggle-style column names and numeric codes; <code>Type</code> and <code>Age</code> are required. Up to 200 listings or 512 KB. Missing optional values stay unknown or use the documented numeric defaults.</p>
+        <p><a href="./example.csv" download>Download a synthetic CSV template</a></p>
+        <label class="upload">Choose your CSV<input id="csv-file" type="file" accept=".csv,text/csv"></label>
+        <div id="triage-result" aria-live="polite"></div>
+      </section>
+    </section>
+    <section id="donor" class="view" hidden></section>
+  </main>
+  <footer class="wrap footer"><span><strong>FurForward</strong> · Independent AI Fur Good prototype</span><span>No accounts, no uploads, no real payments.</span></footer>
+  <noscript><p class="wrap">FurForward needs JavaScript to run its models on this device.</p></noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
