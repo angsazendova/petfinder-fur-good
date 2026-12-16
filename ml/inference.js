@@ -31,11 +31,12 @@ export const HIGH_RISK = 0.6;
 export const PCT = n => `${Math.round(100 * n)}%`;
 
 export function explainRisk(model, profile) {
+  const [breed, breedLabel] = String(profile.Type) === "2" ? ["266", "Domestic Short Hair"] : ["307", "Mixed Breed"];
   const groups = [
     ["Age", { Age: 12 }, "compared with 12 months"],
     ["Adoption fee", { Fee: 0 }, "compared with MYR 0"],
     ["Photo count", { PhotoAmt: 3 }, "compared with 3 photos"],
-    ["Breed", { Breed1: "307", Breed2: "0" }, "compared with mixed breed only"],
+    ["Breed", { Breed1: breed, Breed2: "0" }, `compared with ${breedLabel} only`],
     ["Color", { Color1: "0", Color2: "0", Color3: "0" }, "compared with color not recorded"],
     ["Gender", { Gender: "3" }, "compared with the mixed gender category"],
     ["Adult size", { MaturitySize: "0" }, "compared with size not recorded"],

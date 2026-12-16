@@ -24,6 +24,17 @@ test("browser adoption vector and tree engine agree with Python export on fresh 
   assert.throws(() => normalizeProfile({ Type: "1", Age: "12", Breed1: "266" }, lookups), /Primary breed/);
 });
 
+test("breed explanations compare against a breed valid for the pet's species", () => {
+  for (const [type, breed, label] of [["1", "307", "Mixed Breed"], ["2", "266", "Domestic Short Hair"]]) {
+    const listing = { ...profile, Type: type, Breed1: "0", Breed2: "0" };
+    const baseline = { ...listing, Breed1: breed };
+    const explanation = explainRisk(model, listing).find(item => item.feature === "Breed");
+    assert.equal(lookups.breedType[breed], type);
+    assert.equal(explanation.comparison, `compared with ${label} only`);
+    assert.equal(explanation.points, 100 * (riskScore(model, listing) - riskScore(model, baseline)));
+  }
+});
+
 test("image vector uses pixels and evaluates a finite Pawpularity regression", () => {
   const side = 48, light = new Uint8Array(side ** 2 * 4).fill(245);
   const dark = new Uint8Array(side ** 2 * 4).fill(20);
