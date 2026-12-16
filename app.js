@@ -18,7 +18,6 @@ const profileForm = $("profile-form");
 const campaignForm = $("campaign-form");
 const options = { triage: "Batch triage", studio: "Rescuer studio", donor: "Campaign" };
 let current, previewUrls = [], routeRevision = 0, profileRevision = 0, shareRevision = 0, csvRevision = 0;
-const ledgerCache = new Map();
 let watchLedger;
 
 function show(view, scroll = true) {
@@ -241,7 +240,7 @@ function readLedger(key, goal) {
       && Number.isInteger(item.amount) && item.amount >= 1 && item.amount <= 500 && Number.isFinite(item.time));
     if (valid && saved.reduce((sum, record) => sum + record.amount, 0) <= goal) return saved;
   } catch { /* Storage can be unavailable in a private browsing session. */ }
-  return ledgerCache.get(key) || [];
+  return [];
 }
 
 function donor(value, hash) {
@@ -294,13 +293,15 @@ function donor(value, hash) {
     event.preventDefault();
     try {
       const entries = pledge(readLedger(key, value.goal), Number(amount.value), crypto.randomUUID(), value.goal);
-      ledgerCache.set(key, entries);
-      let persistent = true;
       try { localStorage.setItem(key, JSON.stringify(entries)); }
-      catch { persistent = false; }
-      status.textContent = persistent ? "Simulated sponsorship recorded. No money moved." : "Simulated pledge recorded for this page only; browser storage is unavailable.";
+      catch { throw new Error("Could not save the simulated pledge in this browser. No pledge was recorded."); }
+      status.classList.remove("error");
+      status.textContent = "Simulated sponsorship recorded. No money moved.";
       update();
-    } catch (error) { status.textContent = error.message; }
+    } catch (error) {
+      status.classList.add("error");
+      status.textContent = error.message;
+    }
   });
   watchLedger = event => { if (event.key === key) update(); };
   update();

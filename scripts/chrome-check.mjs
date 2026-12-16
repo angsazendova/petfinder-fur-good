@@ -119,6 +119,21 @@ try {
   await call("Page.reload");
   await until("document.querySelector('.ledger-items li')?.textContent.includes('25.00')");
   await screenshot("04-donor-checkout");
+  await evaluate(`(() => {
+    const key = Object.keys(localStorage).find(key => key.endsWith(location.hash.split(".").at(-1)));
+    const prior = JSON.parse(localStorage.getItem(key));
+    prior[0].time -= 5000;
+    localStorage.setItem(key, JSON.stringify(prior));
+    const setItem = Storage.prototype.setItem;
+    try {
+      Storage.prototype.setItem = () => { throw new DOMException("Storage quota exceeded", "QuotaExceededError"); };
+      document.querySelector("#donor form").requestSubmit();
+    } finally {
+      Storage.prototype.setItem = setItem;
+    }
+  })()`);
+  assert.match(await evaluate("document.querySelector('#donor form [role=status]').textContent"), /No pledge was recorded/);
+  assert.equal(await evaluate("document.querySelectorAll('.ledger-items li').length"), 1);
   await evaluate("location.hash = location.hash.replace('#campaign=e', '#campaign=z')");
   await until("document.querySelector('#donor h1')?.textContent === 'Campaign link unavailable'");
   await evaluate("document.querySelector('[data-view=triage]').click()");
@@ -143,7 +158,8 @@ try {
   assert.deepEqual(errors, [], "Chrome console warnings or errors");
   assert.ok(network.every(([method, origin]) => method === "GET" && origin === new URL(base).origin), "unexpected network request");
   console.log(`Fresh listing: Milo, ${initial} risk, 2 unique photos ranked, duplicate rejected, MYR 535 goal.`);
-  console.log("Sandbox pledge persisted after reload; corrupt link rejected; CSV ranked and opened; mobile fits viewport.");
+  console.log("Sandbox pledge persisted after reload; a failed write reported an error and preserved the existing ledger.");
+  console.log("Corrupt link rejected; CSV ranked and opened; mobile fits viewport.");
   console.log(`Chrome console: 0 errors/warnings; ${network.length} same-origin GETs, no uploads.`);
 } finally {
   socket.close();
